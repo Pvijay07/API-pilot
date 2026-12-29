@@ -1,0 +1,48 @@
+{
+  "name": "api-pilot-ai",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/api"
+  ],
+  "description": "A local-first API client with deterministic testing and AI-ready diagnostics.",
+  "main": "dist-electron/apps/desktop/electron/main.js",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently -k \"vite --host 127.0.0.1\" \"wait-on tcp:5173 && electron .\"",
+    "build": "tsc -b && vite build && npm run build:electron",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "typecheck": "tsc -b --pretty false && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "cli": "node dist-electron/packages/cli/index.js",
+    "start": "electron .",
+    "api:dev": "npm --workspace @api-pilot/api run start:dev",
+    "api:build": "npm --workspace @api-pilot/api run build",
+    "db:up": "docker compose -f infrastructure/docker-compose.yml up -d postgres",
+    "db:migrate": "node database/migrate.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "diff": "^10.0.1",
+    "js-yaml": "^4.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "undici": "^6.21.0",
+    "vite": "^6.0.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/diff": "^7.0.2",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/ws": "^8.18.2",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vitest": "^5.1.2",
+    "wait-on": "^8.0.1"
+  }
+}
